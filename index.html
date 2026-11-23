@@ -594,11 +594,12 @@ function areaM2(ring){const la0=ring.reduce((a,p)=>a+p[1],0)/ring.length*Math.PI
 function polyArea(g){if(!g)return 0;const P=g.type==='Polygon'?[g.coordinates]:g.type==='MultiPolygon'?g.coordinates:[];return P.reduce((a,poly)=>a+areaM2(poly[0])-poly.slice(1).reduce((b,h)=>b+areaM2(h),0),0)}
 const ghint=t=>{const h=$('#ghint');h.textContent=t;h.hidden=!t};
 function initMap(){
- const touch=matchMedia('(pointer:coarse)').matches;
- gmap=L.map('gm',{zoomControl:true,attributionControl:false,scrollWheelZoom:false,dragging:!touch,tap:true,minZoom:7,maxZoom:20,maxBounds:[[45.4,5.4],[48.2,11.0]],maxBoundsViscosity:.8}).fitBounds([[45.82,5.96],[47.81,10.49]]);
- gbase=L.tileLayer(WMTS('ch.swisstopo.pixelkarte-grau','jpeg'),{maxNativeZoom:18,maxZoom:20}).addTo(gmap);
- gair=L.tileLayer(WMTS('ch.swisstopo.swissimage','jpeg'),{maxNativeZoom:20,maxZoom:20});
- gcad=L.tileLayer(WMTS('ch.kantone.cadastralwebmap-farbe','png'),{minZoom:15,maxNativeZoom:20,maxZoom:20,opacity:.85}).addTo(gmap);
+ const touch=matchMedia('(pointer:coarse)').matches,box0=$('#gm');
+ gmap=window.L.map(box0,{zoomControl:true,attributionControl:false,scrollWheelZoom:false,dragging:!touch,tap:true,minZoom:7,maxZoom:20,maxBounds:[[45.4,5.4],[48.2,11.0]],maxBoundsViscosity:.8}).setView([46.82,8.23],box0.clientWidth>700?8:7);
+ if(window.ResizeObserver)new ResizeObserver(()=>gmap.invalidateSize()).observe(box0);
+ gbase=window.L.tileLayer(WMTS('ch.swisstopo.pixelkarte-grau','jpeg'),{maxNativeZoom:18,maxZoom:20}).addTo(gmap);
+ gair=window.L.tileLayer(WMTS('ch.swisstopo.swissimage','jpeg'),{maxNativeZoom:20,maxZoom:20});
+ gcad=window.L.tileLayer(WMTS('ch.kantone.cadastralwebmap-farbe','png'),{minZoom:15,maxNativeZoom:20,maxZoom:20,opacity:.85}).addTo(gmap);
  const box=$('#gm');
  if(touch){box.addEventListener('touchstart',e=>{if(e.touches.length>1)gmap.dragging.enable()},{passive:true});box.addEventListener('touchend',e=>{if(e.touches.length===0)gmap.dragging.disable()},{passive:true})}
  else{gmap.on('click focus',()=>gmap.scrollWheelZoom.enable());box.addEventListener('mouseleave',()=>gmap.scrollWheelZoom.disable())}
@@ -620,7 +621,7 @@ async function pickParcel(ll){
   const area=Math.round(polyArea(f.geometry)/5)*5;
   gck.sel={nr:a.number||a.label||'',egrid:a.egris_egrid||'',kt:a.ak||'',gem,zone,area,lat,lng};
   if(gpoly)gpoly.remove();
-  gpoly=L.geoJSON(f.geometry,{style:{color:'#C6A562',weight:3,fillColor:'#C6A562',fillOpacity:.28},interactive:false}).addTo(gmap);
+  gpoly=window.L.geoJSON(f.geometry,{style:{color:'#C6A562',weight:3,fillColor:'#C6A562',fillOpacity:.28},interactive:false}).addTo(gmap);
   $('#gseln').textContent=`Parzelle ${gck.sel.nr}${gem?' · '+gem:''}${gck.sel.kt?' ('+gck.sel.kt+')':''}`;
   $('#gseld').textContent=[area?`ca. ${fmt(area)} m²`:'',zone].filter(Boolean).join(' · ');
   $('#gsel').hidden=false;ghint('');
@@ -638,13 +639,13 @@ async function gSearch(v,go){
   if(go&&R[0]){$('#gres li').click()}
  }catch(e){}
 }
-function gGo(r){const run=()=>{const z=r.origin==='address'||r.origin==='parcel'?19:r.origin==='zipcode'||r.origin==='gg25'?14:12;gmap.setView([r.lat,r.lon],z);if(r.origin==='address'||r.origin==='parcel')setTimeout(()=>pickParcel(L.latLng(r.lat,r.lon)),400)};gmap?run():startMap().then(run)}
+function gGo(r){const run=()=>{const z=r.origin==='address'||r.origin==='parcel'?19:r.origin==='zipcode'||r.origin==='gg25'?14:12;gmap.setView([r.lat,r.lon],z);if(r.origin==='address'||r.origin==='parcel')setTimeout(()=>pickParcel(window.L.latLng(r.lat,r.lon)),400)};gmap?run():startMap().then(()=>{if(gmap)run()})}
 document.addEventListener('click',e=>{if(!e.target.closest('.gsearch'))$('#gres').innerHTML=''});
 $('#glayer').onclick=()=>{if(!gmap)return;gAir=!gAir;if(gAir){gbase.remove();gair.addTo(gmap);gcad.bringToFront()}else{gair.remove();gbase.addTo(gmap);gcad.bringToFront()}$('#glayer').textContent=gAir?'Karte':'Luftbild'};
 $('#gtake').onclick=()=>{const s=gck.sel;if(!s)return;setTopic('Grundstück');if(s.gem)$('#fOrt').value=s.gem;
  $('#fMsg').value=`Mein Grundstück: Parzelle ${s.nr}${s.gem?', '+s.gem:''}${s.kt?' ('+s.kt+')':''}${s.area?', ca. '+fmt(s.area)+' m²':''}${s.zone?', '+s.zone:''}.${s.egrid?' EGRID '+s.egrid+'.':''}\nKarte: https://map.geo.admin.ch/?lang=de&swisssearch=${s.egrid||(s.lat+','+s.lng)}\n\n`;
  $('#kontakt').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#fMsg').focus({preventScroll:true}),700)};
-let gStarted=null;function startMap(){if(!gStarted)gStarted=loadLeaflet().then(initMap).catch(()=>ghint('Die Karte konnte nicht geladen werden. Bitte nutzen Sie das Formular unten.'));return gStarted}
+let gStarted=null;function startMap(){if(!gStarted)gStarted=loadLeaflet().then(initMap).catch(err=>{console.error('Karte',err);gStarted=null;ghint('Die Karte konnte nicht geladen werden. Bitte nutzen Sie das Formular unten.')});return gStarted}
 new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){startMap();o.disconnect()}},{rootMargin:'600px'}).observe($('#gm'));
 
 /* ---------- Switzerland map ---------- */
