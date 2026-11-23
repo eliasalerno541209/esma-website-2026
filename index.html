@@ -110,29 +110,37 @@ header.solid .burger span{background:var(--b)}
 .step h3{font-size:32px;margin-bottom:14px}
 
 /* Check */
-.check{display:grid;grid-template-columns:420px 1fr;gap:40px;margin-top:48px;align-items:stretch}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px}
-.panel label{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#888;margin:20px 0 8px}
-.panel label:first-child{margin-top:0}
 .inp{width:100%;border:0;border-bottom:1px solid #cfccc4;background:transparent;padding:10px 0;font:inherit;color:var(--b);outline:none}
 .inp:focus{border-color:var(--g)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:1px solid #cfccc4;padding:8px 14px;border-radius:var(--r);font-size:14px;transition:.2s}
 .chip:hover{border-color:var(--b)}
 .chip.on{background:var(--b);color:#fff;border-color:var(--b)}
-input[type=range]{width:100%;accent-color:var(--g)}
-.area-val{font-size:30px;font-weight:300;color:var(--b)}
-.mapbox{position:relative;background:#EDEBE5;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;min-height:520px}
-.mapbox svg{width:100%;height:100%;position:absolute;inset:0;cursor:crosshair}
-.parcel{fill:#F7F6F2;stroke:#C9C5BB;stroke-width:1;transition:fill .25s}
-.parcel:hover{fill:#efe5cf}
-.parcel.sel{fill:rgba(198,165,98,.35);stroke:var(--g);stroke-width:2}
-.map-hint{position:absolute;left:16px;top:14px;background:rgba(255,255,255,.92);padding:8px 12px;font-size:13px;border-radius:var(--r);z-index:2}
-.cklist{position:absolute;right:16px;top:14px;background:rgba(255,255,255,.95);padding:14px 16px;border-radius:var(--r);font-size:13px;z-index:2;min-width:230px}
-.cklist div{display:flex;gap:10px;align-items:center;padding:4px 0;color:#999;transition:color .4s}
-.cklist div i{width:20px;height:20px;border:1px solid #ccc;border-radius:50%;font-style:normal;font-size:11px;display:flex;align-items:center;justify-content:center;transition:.4s}
-.cklist div.ok{color:var(--b)}.cklist div.ok i{background:var(--g);border-color:var(--g);color:#fff}
-.check-note{font-size:14px;color:#666;margin:22px 0}
+.gsteps{list-style:none;display:flex;gap:28px;flex-wrap:wrap;margin:36px 0 18px;padding:0;font-size:15px;color:var(--t)}
+.gsteps li{display:flex;align-items:center;gap:10px}
+.gsteps b{width:26px;height:26px;border-radius:50%;background:var(--g);color:#fff;font-weight:400;font-size:13px;display:flex;align-items:center;justify-content:center}
+.gmap{position:relative;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;height:600px;background:#EDEBE5}
+#gm{position:absolute;inset:0;z-index:1;background:#EDEBE5}
+.gsearch{position:absolute;left:58px;top:12px;z-index:5;width:min(440px,calc(100% - 160px))}
+.gq{width:100%;border:1px solid var(--line);background:#fff;padding:13px 16px;font:inherit;font-size:15px;color:var(--b);border-radius:var(--r);box-shadow:0 4px 18px rgba(0,0,0,.12);outline:none}
+.gq:focus{border-color:var(--g)}
+.gres{list-style:none;margin:4px 0 0;padding:0;background:#fff;border-radius:var(--r);box-shadow:0 8px 24px rgba(0,0,0,.14);max-height:300px;overflow:auto}
+.gres:empty{display:none}
+.gres li{color:var(--b);padding:11px 16px;font-size:14px;cursor:pointer;border-bottom:1px solid #f0eee9}
+.gres li:hover{background:#f7f3ea}
+.glayer{position:absolute;right:12px;top:12px;z-index:5;background:#fff;color:var(--b);border:1px solid var(--line);padding:10px 14px;font-size:13px;border-radius:var(--r);box-shadow:0 4px 18px rgba(0,0,0,.12)}
+.glayer:hover{border-color:var(--g)}
+.ghint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:5;background:rgba(11,11,11,.82);color:#fff;padding:9px 16px;font-size:13px;border-radius:20px;pointer-events:none;white-space:nowrap}
+.ghint[hidden]{display:none}
+.gsel{position:absolute;right:12px;bottom:12px;z-index:6;background:#fff;border-radius:var(--r);box-shadow:0 8px 28px rgba(0,0,0,.18);padding:20px 22px;width:min(360px,calc(100% - 24px))}
+.gsel[hidden]{display:none}
+.gsel-t{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--g);margin-bottom:6px}
+.gsel-n{font-size:20px;color:var(--b);font-weight:400}
+.gsel-d{font-size:14px;color:#666;margin:4px 0 16px}
+.gsel .btn{width:100%;justify-content:center}
+.gsrc{font-size:12px;color:#999;margin-top:10px}
+.leaflet-container{font-family:inherit}
+.leaflet-top.leaflet-left{top:2px}
 
 /* Projekte */
 #projekte{background:var(--a);color:#cfcfcf}
@@ -290,7 +298,7 @@ footer a:hover{color:var(--g)}
  header nav,header .hbtn{display:none}.burger{display:block}
  section{padding:72px 0}
  .ways,.projs{grid-template-columns:1fr 1fr}
- .proc,.check,.regions,.team,.bookarea,.faq-grid,.ct,.m3d{grid-template-columns:1fr}
+ .proc,.regions,.team,.bookarea,.faq-grid,.ct,.m3d{grid-template-columns:1fr}
  .proc-vis{position:relative;top:0;height:320px}
  .steps .step{min-height:0}
  .trust{grid-template-columns:1fr 1fr}
@@ -309,8 +317,6 @@ footer a:hover{color:var(--g)}
  .form .row{grid-template-columns:1fr}
  .book{width:260px;height:340px}.book.opened{transform:translateX(30%) scale(.62)}.book-wrap{height:300px;overflow:hidden}
  .face .big{font-size:44px}
- .mapbox{min-height:0;display:flex;flex-direction:column}.mapbox svg{position:relative;inset:auto;height:380px;order:1}
- .cklist{position:relative;right:auto;top:auto;margin:0;order:2;min-width:0;border-radius:0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;font-size:12px}
  footer a{margin:0 18px 0 0}footer .wrap>div:last-child span{margin-left:0!important;white-space:nowrap;display:block;margin-top:10px}
  .chmap{overflow:hidden}.chmap svg{display:block;width:100%;height:auto}.chmap svg text{font-size:30px}
  .vctrl{right:52px;left:12px;top:12px}.vctrl button{padding:6px 10px;font-size:12px}.mclose{background:#fff;width:36px;height:36px;line-height:34px;border-radius:50%;right:10px;top:10px;font-size:24px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.15)}
@@ -321,6 +327,7 @@ footer a:hover{color:var(--g)}
 html,body{max-width:100%;overflow-x:hidden}@supports(overflow:clip){html,body{overflow-x:clip}}
 
 @media (max-width:640px){.mbox{overflow-x:hidden;width:calc(100vw - 24px);max-width:none}.m3d>*{min-width:0}.mside{padding:22px 18px}.legal .mbox{padding:56px 20px 28px}}
+@media (max-width:640px){.gmap{height:520px}.gsearch{left:10px;right:10px;top:10px;width:auto}.glayer{top:auto;bottom:12px;right:auto;left:10px}.leaflet-top.leaflet-left{top:60px}.gsteps{gap:10px 18px;font-size:14px;margin-top:26px}.ghint{bottom:62px;white-space:normal;text-align:center;width:max-content;max-width:calc(100% - 40px)}.gsel{left:10px;right:10px;bottom:10px;width:auto;padding:16px 18px}.gsel-n{font-size:18px}}
 </style></head><body>
 <header id="hdr">
  <div class="wrap">
@@ -392,22 +399,21 @@ html,body{max-width:100%;overflow-x:hidden}@supports(overflow:clip){html,body{ov
 
 <section id="grundstueck-check">
  <div class="wrap">
-  <div class="reveal"><div class="eyebrow">Grundstücks-Check</div><h2>Ihr Grundstück in drei Angaben.</h2><p class="lead">Wählen Sie Ihre Parzelle auf der Karte, geben Sie Fläche und Zone an. Sie erhalten innert 10 Arbeitstagen eine begründete Rückmeldung, auch wenn sie negativ ausfällt.</p></div>
-  <div class="check reveal">
-   <div class="panel">
-    <label for="cOrt">Ort / Gemeinde</label><input class="inp" id="cOrt" placeholder="z. B. Brugg AG">
-    <label>Fläche</label><div class="area-val"><span id="cArea">1 200</span> m²</div><input type="range" id="cRange" min="300" max="20000" step="50" value="1200">
-    <label>Zone</label><div class="chips" data-grp="zone"><button class="chip" data-v="Wohnzone">Wohnzone</button><button class="chip" data-v="Mischzone">Mischzone</button><button class="chip" data-v="Noch unklar">Noch unklar</button></div>
-    <label>Heute</label><div class="chips" data-grp="state"><button class="chip" data-v="Unbebaut">Unbebaut</button><button class="chip" data-v="Bebaut">Bebaut</button><button class="chip" data-v="Teilfläche">Teilfläche</button></div>
-    <p class="check-note">Wirtschaftlichkeit prüfen wir zuletzt, nicht zuerst.</p>
-    <button class="btn btn-p" id="cTake">In die Anfrage übernehmen <span class="arr">→</span></button>
-   </div>
-   <div class="mapbox">
-    <div class="map-hint" id="mapHint">Klicken Sie auf eine Parzelle</div>
-    <div class="cklist" id="ckl"><div data-k="0"><i>1</i>Lage und Grösse</div><div data-k="1"><i>2</i>Baurecht und Zone</div><div data-k="2"><i>3</i>Erschliessung</div><div data-k="3"><i>4</i>Umfeld und Nutzung heute</div></div>
-    <svg id="map" viewBox="0 0 800 560" preserveAspectRatio="xMidYMid slice"></svg>
+  <div class="reveal"><div class="eyebrow">Grundstücks-Check</div><h2>Zeigen Sie uns Ihr Grundstück.</h2><p class="lead">Adresse eingeben, Grundstück auf der Karte antippen, Anfrage senden. Sie erhalten innert 10 Arbeitstagen eine kostenlose und begründete Rückmeldung.</p></div>
+  <ol class="gsteps reveal"><li><b>1</b>Adresse oder Ort suchen</li><li><b>2</b>Grundstück antippen</li><li><b>3</b>Anfrage senden</li></ol>
+  <div class="gmap reveal">
+   <div id="gm" aria-label="Karte der Schweiz mit Grundstücken"></div>
+   <div class="gsearch"><input id="gq" class="gq" type="search" placeholder="Adresse oder Ort, z. B. Bahnhofstrasse 1, Brugg" autocomplete="off" aria-label="Adresse oder Ort suchen"><ul id="gres" class="gres" role="listbox"></ul></div>
+   <button class="glayer" id="glayer" type="button">Luftbild</button>
+   <div class="ghint" id="ghint">Suchen Sie Ihre Adresse oder zoomen Sie hinein.</div>
+   <div class="gsel" id="gsel" hidden>
+    <div class="gsel-t">Ihr Grundstück</div>
+    <div class="gsel-n" id="gseln"></div>
+    <div class="gsel-d" id="gseld"></div>
+    <button class="btn btn-p" id="gtake" type="button">Dieses Grundstück anfragen <span class="arr">→</span></button>
    </div>
   </div>
+  <p class="gsrc">Karte und Grundstücksgrenzen: © swisstopo, amtliche Vermessung der Kantone. Flächen gerundet, ohne Gewähr.</p>
  </div>
 </section>
 
@@ -576,24 +582,70 @@ const svgs=pv.querySelectorAll('img');
 const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=+e.target.dataset.i;$$('.step').forEach(s=>s.classList.toggle('on',+s.dataset.i===i));svgs.forEach((s,j)=>s.classList.toggle('on',j===i));$('#procN').textContent=`0${i+1} / 05`;$('#procB').style.width=(i+1)*20+'%'}}),{rootMargin:'-45% 0px -45% 0px'});
 $$('.step').forEach(s=>sio.observe(s));$('.step').classList.add('on');
 
-/* ---------- Grundstücks-Check ---------- */
-const map=$('#map');seed=21;let mh=`<rect width="800" height="560" fill="#EDEBE5"/><path d="M-20 470 C150 420 300 520 470 460 S720 380 820 420" stroke="#B8CDD3" stroke-width="34" fill="none"/><g stroke="#FFFFFF" stroke-width="12" fill="none"><path d="M0 120 L800 95"/><path d="M0 300 L800 270"/><path d="M230 0 L250 560"/><path d="M520 0 L540 400"/></g><g font-family="Inter,sans-serif" font-size="11" fill="#9a968c"><text x="20" y="112">Hauptstrasse</text><text x="600" y="262">Bahnhofstrasse</text><text x="560" y="505">Fluss</text></g>`;
-const blocks=[[10,20,215,90],[265,10,250,80],[555,0,240,85],[10,135,215,150],[265,120,250,140],[555,110,240,145],[10,320,215,110],[265,300,250,100],[555,290,240,90]];
-const parcels=[];blocks.forEach(([bx,by,bw,bh])=>{const nx=2+Math.floor(rnd()*2),ny=bh>120?2:1;for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const x=bx+i*bw/nx+4,y=by+j*bh/ny+4,w=bw/nx-8,h=bh/ny-8;const built=rnd()<0.55;parcels.push({x,y,w,h,built})}});
-parcels.forEach((p,i)=>{mh+=`<rect class="parcel" data-i="${i}" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}"/>`;if(p.built)mh+=`<rect x="${p.x+p.w*0.25}" y="${p.y+p.h*0.25}" width="${p.w*0.4}" height="${p.h*0.45}" fill="#CFC9BD" pointer-events="none"/>`;for(let k=0;k<2;k++)mh+=`<circle cx="${p.x+4+rnd()*(p.w-8)}" cy="${p.y+4+rnd()*(p.h-8)}" r="${4+rnd()*4}" fill="#B9C3A6" pointer-events="none"/>`});
-mh+=`<g transform="translate(760 40)"><line x1="0" y1="30" x2="0" y2="0" stroke="#333"/><polygon points="-5,10 0,0 5,10" fill="${G}"/><text x="-4" y="44" font-size="11" fill="#333" font-family="Inter,sans-serif">N</text></g><g id="selLabel"></g>`;
-map.innerHTML=mh;
-const ck={ort:'',area:1200,zone:'',state:'',parcel:null};
+/* ---------- Grundstücks-Check (Karte swisstopo) ---------- */
 const fmt=n=>n.toLocaleString('de-CH').replace(/[’']/g,' ');
-function updCheck(){$('#cArea').textContent=fmt(ck.area);const ok=[!!(ck.parcel!==null||ck.ort),!!ck.zone,!!(ck.ort&&ck.zone),!!ck.state];$$('#ckl div').forEach((d,i)=>d.classList.toggle('ok',ok[i]))}
-map.addEventListener('click',e=>{const r=e.target.closest('.parcel');if(!r)return;$$('.parcel').forEach(x=>x.classList.remove('sel'));r.classList.add('sel');const p=parcels[+r.dataset.i];ck.parcel=+r.dataset.i;ck.area=Math.round(p.w*p.h*0.12/50)*50;$('#cRange').value=ck.area;
- const st=p.built?'Bebaut':'Unbebaut';ck.state=st;$$('[data-grp=state] .chip').forEach(c=>c.classList.toggle('on',c.dataset.v===st));
- $('#selLabel').innerHTML=`<rect x="${p.x}" y="${p.y-24}" width="118" height="20" fill="#0B0B0B"/><text x="${p.x+8}" y="${p.y-10}" font-size="11" fill="#fff" font-family="Inter,sans-serif">ca. ${fmt(ck.area)} m² · ${st}</text>`;
- $('#mapHint').textContent='Parzelle gewählt – Angaben links prüfen';updCheck()});
-$('#cRange').oninput=e=>{ck.area=+e.target.value;updCheck()};$('#cOrt').oninput=e=>{ck.ort=e.target.value.trim();updCheck()};
-$$('[data-grp]').forEach(g=>g.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{g.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');ck[g.dataset.grp]=c.dataset.v;updCheck()}));
-$('#cTake').onclick=()=>{setTopic('Grundstück');if(ck.ort)$('#fOrt').value=ck.ort;$('#fMsg').value=`Grundstücks-Check: Fläche ca. ${fmt(ck.area)} m², Zone: ${ck.zone||'offen'}, heute: ${ck.state||'offen'}.`;$('#kontakt').scrollIntoView({behavior:'smooth'})};
-updCheck();
+const GEO='https://api3.geo.admin.ch/rest/services';
+const WMTS=(l,ext)=>`https://wmts.geo.admin.ch/1.0.0/${l}/default/current/3857/{z}/{x}/{y}.${ext}`;
+const gck={sel:null};let gmap=null,gbase=null,gair=null,gcad=null,gpoly=null,gAir=false;
+function loadLeaflet(){return new Promise((ok,no)=>{if(window.L)return ok();const c=document.createElement('link');c.rel='stylesheet';c.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(c);const s=document.createElement('script');s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const strip=t=>String(t||'').replace(/<[^>]*>/g,'');
+function areaM2(ring){const la0=ring.reduce((a,p)=>a+p[1],0)/ring.length*Math.PI/180,kx=111412.84*Math.cos(la0)-93.5*Math.cos(3*la0),ky=111132.954-559.822*Math.cos(2*la0)+1.175*Math.cos(4*la0);let s=0;for(let i=0;i<ring.length;i++){const [x1,y1]=ring[i],[x2,y2]=ring[(i+1)%ring.length];s+=(x1*kx)*(y2*ky)-(x2*kx)*(y1*ky)}return Math.abs(s/2)}
+function polyArea(g){if(!g)return 0;const P=g.type==='Polygon'?[g.coordinates]:g.type==='MultiPolygon'?g.coordinates:[];return P.reduce((a,poly)=>a+areaM2(poly[0])-poly.slice(1).reduce((b,h)=>b+areaM2(h),0),0)}
+const ghint=t=>{const h=$('#ghint');h.textContent=t;h.hidden=!t};
+function initMap(){
+ const touch=matchMedia('(pointer:coarse)').matches;
+ gmap=L.map('gm',{zoomControl:true,attributionControl:false,scrollWheelZoom:false,dragging:!touch,tap:true,minZoom:7,maxZoom:20,maxBounds:[[45.4,5.4],[48.2,11.0]],maxBoundsViscosity:.8}).fitBounds([[45.82,5.96],[47.81,10.49]]);
+ gbase=L.tileLayer(WMTS('ch.swisstopo.pixelkarte-grau','jpeg'),{maxNativeZoom:18,maxZoom:20}).addTo(gmap);
+ gair=L.tileLayer(WMTS('ch.swisstopo.swissimage','jpeg'),{maxNativeZoom:20,maxZoom:20});
+ gcad=L.tileLayer(WMTS('ch.kantone.cadastralwebmap-farbe','png'),{minZoom:15,maxNativeZoom:20,maxZoom:20,opacity:.85}).addTo(gmap);
+ const box=$('#gm');
+ if(touch){box.addEventListener('touchstart',e=>{if(e.touches.length>1)gmap.dragging.enable()},{passive:true});box.addEventListener('touchend',e=>{if(e.touches.length===0)gmap.dragging.disable()},{passive:true})}
+ else{gmap.on('click focus',()=>gmap.scrollWheelZoom.enable());box.addEventListener('mouseleave',()=>gmap.scrollWheelZoom.disable())}
+ ghint(touch?'Adresse suchen oder mit zwei Fingern zoomen.':'Adresse suchen oder in die Karte klicken und zoomen.');
+ gmap.on('zoomend',()=>{if(gck.sel)return;ghint(gmap.getZoom()>=16?'Tippen Sie auf Ihr Grundstück.':(touch?'Adresse suchen oder mit zwei Fingern zoomen.':'Adresse suchen oder hineinzoomen, um Grundstücke zu sehen.'))});
+ gmap.on('click',e=>{if(gmap.getZoom()<15){gmap.setView(e.latlng,Math.min(gmap.getZoom()+3,16));return}pickParcel(e.latlng)});
+}
+async function pickParcel(ll){
+ const {lat,lng}=ll,ext=[lng-.002,lat-.002,lng+.002,lat+.002].join(',');
+ const q=l=>`${GEO}/all/MapServer/identify?geometry=${lng},${lat}&geometryType=esriGeometryPoint&layers=all:${l}&mapExtent=${ext}&imageDisplay=600,600,96&tolerance=0&sr=4326&lang=de`;
+ ghint('Grundstück wird geladen …');
+ try{
+  const [p,z,g]=await Promise.all([fetch(q('ch.swisstopo-vd.amtliche-vermessung')+'&returnGeometry=true&geometryFormat=geojson').then(r=>r.json()),fetch(q('ch.are.bauzonen')+'&returnGeometry=false').then(r=>r.json()).catch(()=>({results:[]})),fetch(q('ch.swisstopo.swissboundaries3d-gemeinde-flaeche.fill')+'&returnGeometry=false').then(r=>r.json()).catch(()=>({results:[]}))]);
+  const f=(p.results||[])[0];
+  if(!f){ghint('Hier wurde kein Grundstück gefunden. Bitte näher zoomen und erneut tippen.');return}
+  const a=f.properties||f.attributes||{},zr=(z.results||[])[0],gr=(g.results||[])[0];
+  const zone=(zr?(zr.attributes||zr.properties||{}).ch_bez_d||'':'').replace(/zonen$/,'zone');
+  const gem=gr?((gr.attributes||gr.properties||{}).gemname||(gr.attributes||gr.properties||{}).label||''):'';
+  const area=Math.round(polyArea(f.geometry)/5)*5;
+  gck.sel={nr:a.number||a.label||'',egrid:a.egris_egrid||'',kt:a.ak||'',gem,zone,area,lat,lng};
+  if(gpoly)gpoly.remove();
+  gpoly=L.geoJSON(f.geometry,{style:{color:'#C6A562',weight:3,fillColor:'#C6A562',fillOpacity:.28},interactive:false}).addTo(gmap);
+  $('#gseln').textContent=`Parzelle ${gck.sel.nr}${gem?' · '+gem:''}${gck.sel.kt?' ('+gck.sel.kt+')':''}`;
+  $('#gseld').textContent=[area?`ca. ${fmt(area)} m²`:'',zone].filter(Boolean).join(' · ');
+  $('#gsel').hidden=false;ghint('');
+ }catch(err){ghint('Die Karte ist gerade nicht erreichbar. Bitte senden Sie uns die Adresse über das Formular.')}
+}
+let gT=null,gCtl=null;
+$('#gq').addEventListener('input',e=>{const v=e.target.value.trim();clearTimeout(gT);if(v.length<3){$('#gres').innerHTML='';return}gT=setTimeout(()=>gSearch(v),250)});
+$('#gq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const f=$('#gres li');if(f)f.click();else{const v=e.target.value.trim();if(v.length>=2)gSearch(v,true)}}});
+async function gSearch(v,go){
+ if(gCtl)gCtl.abort();gCtl=new AbortController();
+ try{const j=await fetch(`${GEO}/api/SearchServer?searchText=${encodeURIComponent(v)}&type=locations&origins=address,zipcode,gg25,district,parcel&limit=6&sr=4326`,{signal:gCtl.signal}).then(r=>r.json());
+  const R=(j.results||[]).map(r=>r.attrs);
+  $('#gres').innerHTML=R.map((r,i)=>`<li role="option" data-i="${i}">${esc(strip(r.label))}</li>`).join('');
+  $$('#gres li').forEach(li=>li.onclick=()=>{const r=R[+li.dataset.i];$('#gq').value=strip(r.label);$('#gres').innerHTML='';gGo(r)});
+  if(go&&R[0]){$('#gres li').click()}
+ }catch(e){}
+}
+function gGo(r){const run=()=>{const z=r.origin==='address'||r.origin==='parcel'?19:r.origin==='zipcode'||r.origin==='gg25'?14:12;gmap.setView([r.lat,r.lon],z);if(r.origin==='address'||r.origin==='parcel')setTimeout(()=>pickParcel(L.latLng(r.lat,r.lon)),400)};gmap?run():startMap().then(run)}
+document.addEventListener('click',e=>{if(!e.target.closest('.gsearch'))$('#gres').innerHTML=''});
+$('#glayer').onclick=()=>{if(!gmap)return;gAir=!gAir;if(gAir){gbase.remove();gair.addTo(gmap);gcad.bringToFront()}else{gair.remove();gbase.addTo(gmap);gcad.bringToFront()}$('#glayer').textContent=gAir?'Karte':'Luftbild'};
+$('#gtake').onclick=()=>{const s=gck.sel;if(!s)return;setTopic('Grundstück');if(s.gem)$('#fOrt').value=s.gem;
+ $('#fMsg').value=`Mein Grundstück: Parzelle ${s.nr}${s.gem?', '+s.gem:''}${s.kt?' ('+s.kt+')':''}${s.area?', ca. '+fmt(s.area)+' m²':''}${s.zone?', '+s.zone:''}.${s.egrid?' EGRID '+s.egrid+'.':''}\nKarte: https://map.geo.admin.ch/?lang=de&swisssearch=${s.egrid||(s.lat+','+s.lng)}\n\n`;
+ $('#kontakt').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#fMsg').focus({preventScroll:true}),700)};
+let gStarted=null;function startMap(){if(!gStarted)gStarted=loadLeaflet().then(initMap).catch(()=>ghint('Die Karte konnte nicht geladen werden. Bitte nutzen Sie das Formular unten.'));return gStarted}
+new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){startMap();o.disconnect()}},{rootMargin:'600px'}).observe($('#gm'));
 
 /* ---------- Switzerland map ---------- */
 const CH=[[7.59,47.59],[8.2,47.62],[8.6,47.80],[8.85,47.70],[9.2,47.66],[9.55,47.53],[9.62,47.30],[9.5,47.06],[9.62,47.05],[9.88,46.98],[10.12,46.85],[10.47,46.92],[10.49,46.62],[10.45,46.55],[10.15,46.40],[10.05,46.22],[9.75,46.30],[9.45,46.48],[9.28,46.30],[9.03,46.05],[9.03,45.83],[8.85,45.95],[8.72,46.10],[8.45,46.25],[8.08,46.27],[7.86,45.92],[7.55,45.98],[7.04,45.92],[6.79,46.12],[6.80,46.39],[6.23,46.31],[6.0,46.15],[5.96,46.13],[6.12,46.40],[6.12,46.58],[6.45,46.90],[6.70,47.04],[6.94,47.08],[7.00,47.32],[6.88,47.36],[7.00,47.45],[7.20,47.49],[7.45,47.43]];
