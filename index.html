@@ -110,29 +110,37 @@ header.solid .burger span{background:var(--b)}
 .step h3{font-size:32px;margin-bottom:14px}
 
 /* Check */
-.check{display:grid;grid-template-columns:420px 1fr;gap:40px;margin-top:48px;align-items:stretch}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px}
-.panel label{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#888;margin:20px 0 8px}
-.panel label:first-child{margin-top:0}
 .inp{width:100%;border:0;border-bottom:1px solid #cfccc4;background:transparent;padding:10px 0;font:inherit;color:var(--b);outline:none}
 .inp:focus{border-color:var(--g)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:1px solid #cfccc4;padding:8px 14px;border-radius:var(--r);font-size:14px;transition:.2s}
 .chip:hover{border-color:var(--b)}
 .chip.on{background:var(--b);color:#fff;border-color:var(--b)}
-input[type=range]{width:100%;accent-color:var(--g)}
-.area-val{font-size:30px;font-weight:300;color:var(--b)}
-.mapbox{position:relative;background:#EDEBE5;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;min-height:520px}
-.mapbox svg{width:100%;height:100%;position:absolute;inset:0;cursor:crosshair}
-.parcel{fill:#F7F6F2;stroke:#C9C5BB;stroke-width:1;transition:fill .25s}
-.parcel:hover{fill:#efe5cf}
-.parcel.sel{fill:rgba(198,165,98,.35);stroke:var(--g);stroke-width:2}
-.map-hint{position:absolute;left:16px;top:14px;background:rgba(255,255,255,.92);padding:8px 12px;font-size:13px;border-radius:var(--r);z-index:2}
-.cklist{position:absolute;right:16px;top:14px;background:rgba(255,255,255,.95);padding:14px 16px;border-radius:var(--r);font-size:13px;z-index:2;min-width:230px}
-.cklist div{display:flex;gap:10px;align-items:center;padding:4px 0;color:#999;transition:color .4s}
-.cklist div i{width:20px;height:20px;border:1px solid #ccc;border-radius:50%;font-style:normal;font-size:11px;display:flex;align-items:center;justify-content:center;transition:.4s}
-.cklist div.ok{color:var(--b)}.cklist div.ok i{background:var(--g);border-color:var(--g);color:#fff}
-.check-note{font-size:14px;color:#666;margin:22px 0}
+.gsteps{list-style:none;display:flex;gap:28px;flex-wrap:wrap;margin:36px 0 18px;padding:0;font-size:15px;color:var(--t)}
+.gsteps li{display:flex;align-items:center;gap:10px}
+.gsteps b{width:26px;height:26px;border-radius:50%;background:var(--g);color:#fff;font-weight:400;font-size:13px;display:flex;align-items:center;justify-content:center}
+.gmap{position:relative;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;height:600px;background:#EDEBE5}
+#gm{position:absolute;inset:0;z-index:1;background:#EDEBE5}
+.gsearch{position:absolute;left:58px;top:12px;z-index:5;width:min(440px,calc(100% - 160px))}
+.gq{width:100%;border:1px solid var(--line);background:#fff;padding:13px 16px;font:inherit;font-size:15px;color:var(--b);border-radius:var(--r);box-shadow:0 4px 18px rgba(0,0,0,.12);outline:none}
+.gq:focus{border-color:var(--g)}
+.gres{list-style:none;margin:4px 0 0;padding:0;background:#fff;border-radius:var(--r);box-shadow:0 8px 24px rgba(0,0,0,.14);max-height:300px;overflow:auto}
+.gres:empty{display:none}
+.gres li{color:var(--b);padding:11px 16px;font-size:14px;cursor:pointer;border-bottom:1px solid #f0eee9}
+.gres li:hover{background:#f7f3ea}
+.glayer{position:absolute;right:12px;top:12px;z-index:5;background:#fff;color:var(--b);border:1px solid var(--line);padding:10px 14px;font-size:13px;border-radius:var(--r);box-shadow:0 4px 18px rgba(0,0,0,.12)}
+.glayer:hover{border-color:var(--g)}
+.ghint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:5;background:rgba(11,11,11,.82);color:#fff;padding:9px 16px;font-size:13px;border-radius:20px;pointer-events:none;white-space:nowrap}
+.ghint[hidden]{display:none}
+.gsel{position:absolute;right:12px;bottom:12px;z-index:6;background:#fff;border-radius:var(--r);box-shadow:0 8px 28px rgba(0,0,0,.18);padding:20px 22px;width:min(360px,calc(100% - 24px))}
+.gsel[hidden]{display:none}
+.gsel-t{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--g);margin-bottom:6px}
+.gsel-n{font-size:20px;color:var(--b);font-weight:400}
+.gsel-d{font-size:14px;color:#666;margin:4px 0 16px}
+.gsel .btn{width:100%;justify-content:center}
+.gsrc{font-size:12px;color:#999;margin-top:10px}
+.leaflet-container{font-family:inherit}
+.leaflet-top.leaflet-left{top:2px}
 
 /* Projekte */
 #projekte{background:var(--a);color:#cfcfcf}
@@ -150,6 +158,18 @@ input[type=range]{width:100%;accent-color:var(--g)}
 .proj .kpi{display:flex;gap:18px;font-size:13px;color:#aaa;flex-wrap:wrap}
 .proj .status{display:inline-block;margin-top:16px;font-size:12px;border:1px solid #444;padding:4px 10px;border-radius:var(--r);color:#ddd}
 .proj .open3d{float:right;margin-top:16px;font-size:13px;color:var(--g)}
+.gal img{position:absolute;inset:0;opacity:0;transition:opacity .9s ease,transform 1.2s}
+.gal img.on{opacity:1}
+.gtabs{position:absolute;left:16px;bottom:16px;display:flex;gap:6px;z-index:2}
+.gtabs span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:6px 11px;background:rgba(11,11,11,.55);color:#ddd;border:1px solid rgba(255,255,255,.18);border-radius:var(--r);backdrop-filter:blur(4px);cursor:pointer;transition:background .3s,color .3s}
+.gtabs span.on{background:var(--g);color:#0B0B0B;border-color:var(--g)}
+.proj .pdesc{font-size:15px;color:#bbb;line-height:1.6;margin:18px 0 0;max-width:460px}
+.projs.one{grid-template-columns:1fr}
+.projs.one .proj{display:grid;grid-template-columns:1.35fr 1fr}
+.projs.one .pic{height:auto;min-height:400px}
+.projs.one .body{padding:44px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.projs.one h3{font-size:30px}
+.projs.one .open3d{float:none;margin-top:22px}
 .note-small{font-size:13px;color:#888;margin-top:28px}
 
 /* Modal */
@@ -290,7 +310,7 @@ footer a:hover{color:var(--g)}
  header nav,header .hbtn{display:none}.burger{display:block}
  section{padding:72px 0}
  .ways,.projs{grid-template-columns:1fr 1fr}
- .proc,.check,.regions,.team,.bookarea,.faq-grid,.ct,.m3d{grid-template-columns:1fr}
+ .proc,.regions,.team,.bookarea,.faq-grid,.ct,.m3d{grid-template-columns:1fr}
  .proc-vis{position:relative;top:0;height:320px}
  .steps .step{min-height:0}
  .trust{grid-template-columns:1fr 1fr}
@@ -301,6 +321,7 @@ footer a:hover{color:var(--g)}
 @media (max-width:640px){
  .wrap{padding:0 20px}
  .ways,.projs{grid-template-columns:1fr}
+ .projs.one .proj{display:block}.projs.one .pic{min-height:0;height:250px}.projs.one .body{padding:24px}
  .trust{display:none}
  .duo{height:auto!important;display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:12px 10px 44px}
  .pf,.pf.a,.pf.b{position:relative;left:auto!important;right:auto;top:auto!important;width:auto;height:auto;aspect-ratio:4/5;transform:none!important;opacity:1!important}
@@ -309,8 +330,6 @@ footer a:hover{color:var(--g)}
  .form .row{grid-template-columns:1fr}
  .book{width:260px;height:340px}.book.opened{transform:translateX(30%) scale(.62)}.book-wrap{height:300px;overflow:hidden}
  .face .big{font-size:44px}
- .mapbox{min-height:0;display:flex;flex-direction:column}.mapbox svg{position:relative;inset:auto;height:380px;order:1}
- .cklist{position:relative;right:auto;top:auto;margin:0;order:2;min-width:0;border-radius:0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;font-size:12px}
  footer a{margin:0 18px 0 0}footer .wrap>div:last-child span{margin-left:0!important;white-space:nowrap;display:block;margin-top:10px}
  .chmap{overflow:hidden}.chmap svg{display:block;width:100%;height:auto}.chmap svg text{font-size:30px}
  .vctrl{right:52px;left:12px;top:12px}.vctrl button{padding:6px 10px;font-size:12px}.mclose{background:#fff;width:36px;height:36px;line-height:34px;border-radius:50%;right:10px;top:10px;font-size:24px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.15)}
@@ -321,6 +340,7 @@ footer a:hover{color:var(--g)}
 html,body{max-width:100%;overflow-x:hidden}@supports(overflow:clip){html,body{overflow-x:clip}}
 
 @media (max-width:640px){.mbox{overflow-x:hidden;width:calc(100vw - 24px);max-width:none}.m3d>*{min-width:0}.mside{padding:22px 18px}.legal .mbox{padding:56px 20px 28px}}
+@media (max-width:640px){.gmap{height:520px}.gsearch{left:10px;right:10px;top:10px;width:auto}.glayer{top:auto;bottom:12px;right:auto;left:10px}.leaflet-top.leaflet-left{top:60px}.gsteps{gap:10px 18px;font-size:14px;margin-top:26px}.ghint{bottom:62px;white-space:normal;text-align:center;width:max-content;max-width:calc(100% - 40px)}.gsel{left:10px;right:10px;bottom:10px;width:auto;padding:16px 18px}.gsel-n{font-size:18px}}
 </style></head><body>
 <header id="hdr">
  <div class="wrap">
@@ -392,32 +412,29 @@ html,body{max-width:100%;overflow-x:hidden}@supports(overflow:clip){html,body{ov
 
 <section id="grundstueck-check">
  <div class="wrap">
-  <div class="reveal"><div class="eyebrow">Grundstücks-Check</div><h2>Ihr Grundstück in drei Angaben.</h2><p class="lead">Wählen Sie Ihre Parzelle auf der Karte, geben Sie Fläche und Zone an. Sie erhalten innert 10 Arbeitstagen eine begründete Rückmeldung, auch wenn sie negativ ausfällt.</p></div>
-  <div class="check reveal">
-   <div class="panel">
-    <label for="cOrt">Ort / Gemeinde</label><input class="inp" id="cOrt" placeholder="z. B. Brugg AG">
-    <label>Fläche</label><div class="area-val"><span id="cArea">1 200</span> m²</div><input type="range" id="cRange" min="300" max="20000" step="50" value="1200">
-    <label>Zone</label><div class="chips" data-grp="zone"><button class="chip" data-v="Wohnzone">Wohnzone</button><button class="chip" data-v="Mischzone">Mischzone</button><button class="chip" data-v="Noch unklar">Noch unklar</button></div>
-    <label>Heute</label><div class="chips" data-grp="state"><button class="chip" data-v="Unbebaut">Unbebaut</button><button class="chip" data-v="Bebaut">Bebaut</button><button class="chip" data-v="Teilfläche">Teilfläche</button></div>
-    <p class="check-note">Wirtschaftlichkeit prüfen wir zuletzt, nicht zuerst.</p>
-    <button class="btn btn-p" id="cTake">In die Anfrage übernehmen <span class="arr">→</span></button>
-   </div>
-   <div class="mapbox">
-    <div class="map-hint" id="mapHint">Klicken Sie auf eine Parzelle</div>
-    <div class="cklist" id="ckl"><div data-k="0"><i>1</i>Lage und Grösse</div><div data-k="1"><i>2</i>Baurecht und Zone</div><div data-k="2"><i>3</i>Erschliessung</div><div data-k="3"><i>4</i>Umfeld und Nutzung heute</div></div>
-    <svg id="map" viewBox="0 0 800 560" preserveAspectRatio="xMidYMid slice"></svg>
+  <div class="reveal"><div class="eyebrow">Grundstücks-Check</div><h2>Zeigen Sie uns Ihr Grundstück.</h2><p class="lead">Adresse eingeben, Grundstück auf der Karte antippen, Anfrage senden. Sie erhalten innert 10 Arbeitstagen eine kostenlose und begründete Rückmeldung.</p></div>
+  <ol class="gsteps reveal"><li><b>1</b>Adresse oder Ort suchen</li><li><b>2</b>Grundstück antippen</li><li><b>3</b>Anfrage senden</li></ol>
+  <div class="gmap reveal">
+   <div id="gm" aria-label="Karte der Schweiz mit Grundstücken"></div>
+   <div class="gsearch"><input id="gq" class="gq" type="search" placeholder="Adresse oder Ort, z. B. Bahnhofstrasse 1, Brugg" autocomplete="off" aria-label="Adresse oder Ort suchen"><ul id="gres" class="gres" role="listbox"></ul></div>
+   <button class="glayer" id="glayer" type="button">Luftbild</button>
+   <div class="ghint" id="ghint">Suchen Sie Ihre Adresse oder zoomen Sie hinein.</div>
+   <div class="gsel" id="gsel" hidden>
+    <div class="gsel-t">Ihr Grundstück</div>
+    <div class="gsel-n" id="gseln"></div>
+    <div class="gsel-d" id="gseld"></div>
+    <button class="btn btn-p" id="gtake" type="button">Dieses Grundstück anfragen <span class="arr">→</span></button>
    </div>
   </div>
+  <p class="gsrc">Karte und Grundstücksgrenzen: © swisstopo, amtliche Vermessung der Kantone. Flächen gerundet, ohne Gewähr.</p>
  </div>
 </section>
 
 <section id="projekte">
  <div class="wrap">
-  <div class="reveal"><div class="eyebrow">Projekte</div><h2>Woran wir arbeiten</h2><p class="lead">Unsere ersten Projekte befinden sich in der Prüfung. Aus Respekt vor Eigentümern und Behörden zeigen wir sie ohne Adresse.</p></div>
-  <div class="projs">
-   <button class="proj reveal" data-p="0"><div class="pic" data-art="p0"></div><div class="body"><div class="reg">Kanton Aargau</div><h3>Stadthaus am Bahnhof</h3><div class="kpi"><span>5 Wohnungen</span><span>2 Geschosse + Attika</span><span>autoarm</span></div><span class="status">Volumenstudie · Vorabklärung Stadt</span><span class="open3d">3D-Modell ansehen →</span></div></button>
-   <button class="proj reveal" data-p="1"><div class="pic" data-art="p1"></div><div class="body"><div class="reg">Kanton Aargau</div><h3>Terrassenwohnungen am Hang</h3><div class="kpi"><span>6–7 Wohnungen</span><span>Terrassen mit Aussicht</span></div><span class="status">Voranfrage beantwortet</span><span class="open3d">3D-Modell ansehen →</span></div></button>
-   <button class="proj reveal" data-p="2"><div class="pic" data-art="p2"></div><div class="body"><div class="reg">Oberwallis</div><h3>Wohnareal im Tal</h3><div class="kpi"><span>ca. 5'500 m²</span><span>Wachstumsregion</span></div><span class="status">Machbarkeit in Abklärung</span><span class="open3d">3D-Modell ansehen →</span></div></button>
+  <div class="reveal"><div class="eyebrow">Projekte</div><h2>Woran wir arbeiten</h2><p class="lead">Unsere ersten Projekte befinden sich in der Prüfung.</p></div>
+  <div class="projs one">
+   <button class="proj reveal" data-p="0"><div class="pic gal" id="gal0"><img class="on" src="img/projekt-stadthaus.jpg" alt="Visualisierung Stadthaus, drei Geschosse und Attika, Ansicht von der Strasse" loading="lazy"></div><div class="body"><div class="reg">Kanton Aargau</div><h3>Stadthaus am Bahnhof</h3><div class="kpi"><span>4 Wohnungen</span><span>3 Geschosse + Attika</span><span>ca. 285 m² Wohnfläche</span><span>autoarm</span></div><p class="pdesc">Schlanker Baukörper mit der schmalen Seite zur Strasse, die Wohnseite liegt ruhig zum Garten. Grosszügige Balkone, darüber eine Attika mit umlaufender Terrasse.</p><span class="status">Volumenstudie · Abklärung mit Stadt und Architekt</span><span class="open3d">3D-Modell ansehen →</span></div></button>
   </div>
   <p class="note-small reveal">Abgeschlossene Referenzen erscheinen hier, sobald sie belegbar sind.</p>
  </div>
@@ -547,7 +564,12 @@ const smallArt={
  p2:()=>{let s=`<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice"><rect width="400" height="250" fill="#A7B6C0"/><polygon points="-20,170 90,40 200,170" fill="#7C8B95"/><polygon points="120,170 260,25 400,170" fill="#6F7F89"/><polygon points="66,70 90,40 112,68" fill="#fff"/><polygon points="232,55 260,25 288,52" fill="#fff"/><rect y="165" width="400" height="85" fill="#6E7E5A"/>`;[[60,150],[130,160],[205,148],[280,158],[340,150]].forEach(([x,y],i)=>{s+=`<rect x="${x}" y="${y}" width="46" height="${60-i%2*12}" fill="#EAE6DD"/><rect x="${x}" y="${y-3}" width="46" height="3" fill="#222"/>`;for(let r=0;r<3;r++)s+=`<rect x="${x+6}" y="${y+8+r*15}" width="34" height="7" fill="#E3B970" opacity=".8"/>`});return s+`</svg>`}
 };
 $('#heroArt').innerHTML='<img src="img/hero.jpg" alt="Modernes Mehrfamilienhaus vor Schweizer Bergen in der Abenddämmerung">';
-const PIC={land:['weg-grundstueck','Unbebaute Wiesenparzelle am Dorfrand'],invest:['weg-investoren','Besprechungstisch mit Plänen und Hausmodell'],town:['weg-gemeinden','Schweizer Ortszentrum mit neuem Wohnhaus'],home:['weg-zuhause','Helle Neubauwohnung mit Bergblick'],p0:['projekt-stadthaus','Visualisierung Stadthaus'],p1:['projekt-terrassen','Visualisierung Terrassenwohnungen am Hang'],p2:['projekt-wohnareal','Visualisierung Wohnareal mit Innenhof']};
+const PIC={land:['weg-grundstueck','Unbebaute Wiesenparzelle am Dorfrand'],invest:['weg-investoren','Besprechungstisch mit Plänen und Hausmodell'],town:['weg-gemeinden','Schweizer Ortszentrum mit neuem Wohnhaus'],home:['weg-zuhause','Helle Neubauwohnung mit Bergblick']};
+(function(){const g=document.getElementById('gal0');if(!g)return;const im=g.querySelectorAll('img'),tb=g.querySelectorAll('.gtabs span');if(im.length<2)return;let cur=0,hold=false;
+ const show=i=>{cur=i;im.forEach((x,k)=>x.classList.toggle('on',k===i));tb.forEach((x,k)=>x.classList.toggle('on',k===i))};
+ tb.forEach((t,k)=>t.addEventListener('click',e=>{e.stopPropagation();hold=true;show(k)}));
+ const card=g.closest('.proj');card.addEventListener('mouseenter',()=>{if(!hold)show(1)});card.addEventListener('mouseleave',()=>{hold=false;show(0)});
+ setInterval(()=>{if(!card.matches(':hover'))show(cur?0:1)},5000)})();
 $$('[data-art]').forEach(el=>{const [f,a]=PIC[el.dataset.art];el.insertAdjacentHTML('afterbegin',`<img src="img/${f}.jpg" alt="${a}" loading="lazy">`)});
 
 /* ---------- Header / nav ---------- */
@@ -576,24 +598,71 @@ const svgs=pv.querySelectorAll('img');
 const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=+e.target.dataset.i;$$('.step').forEach(s=>s.classList.toggle('on',+s.dataset.i===i));svgs.forEach((s,j)=>s.classList.toggle('on',j===i));$('#procN').textContent=`0${i+1} / 05`;$('#procB').style.width=(i+1)*20+'%'}}),{rootMargin:'-45% 0px -45% 0px'});
 $$('.step').forEach(s=>sio.observe(s));$('.step').classList.add('on');
 
-/* ---------- Grundstücks-Check ---------- */
-const map=$('#map');seed=21;let mh=`<rect width="800" height="560" fill="#EDEBE5"/><path d="M-20 470 C150 420 300 520 470 460 S720 380 820 420" stroke="#B8CDD3" stroke-width="34" fill="none"/><g stroke="#FFFFFF" stroke-width="12" fill="none"><path d="M0 120 L800 95"/><path d="M0 300 L800 270"/><path d="M230 0 L250 560"/><path d="M520 0 L540 400"/></g><g font-family="Inter,sans-serif" font-size="11" fill="#9a968c"><text x="20" y="112">Hauptstrasse</text><text x="600" y="262">Bahnhofstrasse</text><text x="560" y="505">Fluss</text></g>`;
-const blocks=[[10,20,215,90],[265,10,250,80],[555,0,240,85],[10,135,215,150],[265,120,250,140],[555,110,240,145],[10,320,215,110],[265,300,250,100],[555,290,240,90]];
-const parcels=[];blocks.forEach(([bx,by,bw,bh])=>{const nx=2+Math.floor(rnd()*2),ny=bh>120?2:1;for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const x=bx+i*bw/nx+4,y=by+j*bh/ny+4,w=bw/nx-8,h=bh/ny-8;const built=rnd()<0.55;parcels.push({x,y,w,h,built})}});
-parcels.forEach((p,i)=>{mh+=`<rect class="parcel" data-i="${i}" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}"/>`;if(p.built)mh+=`<rect x="${p.x+p.w*0.25}" y="${p.y+p.h*0.25}" width="${p.w*0.4}" height="${p.h*0.45}" fill="#CFC9BD" pointer-events="none"/>`;for(let k=0;k<2;k++)mh+=`<circle cx="${p.x+4+rnd()*(p.w-8)}" cy="${p.y+4+rnd()*(p.h-8)}" r="${4+rnd()*4}" fill="#B9C3A6" pointer-events="none"/>`});
-mh+=`<g transform="translate(760 40)"><line x1="0" y1="30" x2="0" y2="0" stroke="#333"/><polygon points="-5,10 0,0 5,10" fill="${G}"/><text x="-4" y="44" font-size="11" fill="#333" font-family="Inter,sans-serif">N</text></g><g id="selLabel"></g>`;
-map.innerHTML=mh;
-const ck={ort:'',area:1200,zone:'',state:'',parcel:null};
+/* ---------- Grundstücks-Check (Karte swisstopo) ---------- */
 const fmt=n=>n.toLocaleString('de-CH').replace(/[’']/g,' ');
-function updCheck(){$('#cArea').textContent=fmt(ck.area);const ok=[!!(ck.parcel!==null||ck.ort),!!ck.zone,!!(ck.ort&&ck.zone),!!ck.state];$$('#ckl div').forEach((d,i)=>d.classList.toggle('ok',ok[i]))}
-map.addEventListener('click',e=>{const r=e.target.closest('.parcel');if(!r)return;$$('.parcel').forEach(x=>x.classList.remove('sel'));r.classList.add('sel');const p=parcels[+r.dataset.i];ck.parcel=+r.dataset.i;ck.area=Math.round(p.w*p.h*0.12/50)*50;$('#cRange').value=ck.area;
- const st=p.built?'Bebaut':'Unbebaut';ck.state=st;$$('[data-grp=state] .chip').forEach(c=>c.classList.toggle('on',c.dataset.v===st));
- $('#selLabel').innerHTML=`<rect x="${p.x}" y="${p.y-24}" width="118" height="20" fill="#0B0B0B"/><text x="${p.x+8}" y="${p.y-10}" font-size="11" fill="#fff" font-family="Inter,sans-serif">ca. ${fmt(ck.area)} m² · ${st}</text>`;
- $('#mapHint').textContent='Parzelle gewählt – Angaben links prüfen';updCheck()});
-$('#cRange').oninput=e=>{ck.area=+e.target.value;updCheck()};$('#cOrt').oninput=e=>{ck.ort=e.target.value.trim();updCheck()};
-$$('[data-grp]').forEach(g=>g.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{g.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');ck[g.dataset.grp]=c.dataset.v;updCheck()}));
-$('#cTake').onclick=()=>{setTopic('Grundstück');if(ck.ort)$('#fOrt').value=ck.ort;$('#fMsg').value=`Grundstücks-Check: Fläche ca. ${fmt(ck.area)} m², Zone: ${ck.zone||'offen'}, heute: ${ck.state||'offen'}.`;$('#kontakt').scrollIntoView({behavior:'smooth'})};
-updCheck();
+const GEO='https://api3.geo.admin.ch/rest/services';
+const WMTS=(l,ext)=>`https://wmts.geo.admin.ch/1.0.0/${l}/default/current/3857/{z}/{x}/{y}.${ext}`;
+const gck={sel:null};let gmap=null,gbase=null,gair=null,gcad=null,gpoly=null,gAir=false;
+function loadLeaflet(){return new Promise((ok,no)=>{if(window.L)return ok();const c=document.createElement('link');c.rel='stylesheet';c.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(c);const s=document.createElement('script');s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const strip=t=>String(t||'').replace(/<[^>]*>/g,'');
+function areaM2(ring){const la0=ring.reduce((a,p)=>a+p[1],0)/ring.length*Math.PI/180,kx=111412.84*Math.cos(la0)-93.5*Math.cos(3*la0),ky=111132.954-559.822*Math.cos(2*la0)+1.175*Math.cos(4*la0);let s=0;for(let i=0;i<ring.length;i++){const [x1,y1]=ring[i],[x2,y2]=ring[(i+1)%ring.length];s+=(x1*kx)*(y2*ky)-(x2*kx)*(y1*ky)}return Math.abs(s/2)}
+function polyArea(g){if(!g)return 0;const P=g.type==='Polygon'?[g.coordinates]:g.type==='MultiPolygon'?g.coordinates:[];return P.reduce((a,poly)=>a+areaM2(poly[0])-poly.slice(1).reduce((b,h)=>b+areaM2(h),0),0)}
+const ghint=t=>{const h=$('#ghint');h.textContent=t;h.hidden=!t};
+function initMap(){
+ const touch=matchMedia('(pointer:coarse)').matches,box0=$('#gm');
+ gmap=window.L.map(box0,{zoomControl:true,attributionControl:false,scrollWheelZoom:false,dragging:!touch,tap:true,minZoom:7,maxZoom:20,maxBounds:[[45.4,5.4],[48.2,11.0]],maxBoundsViscosity:.8}).setView([46.82,8.23],box0.clientWidth>700?8:7);
+ if(window.ResizeObserver)new ResizeObserver(()=>gmap.invalidateSize()).observe(box0);
+ gbase=window.L.tileLayer(WMTS('ch.swisstopo.pixelkarte-grau','jpeg'),{maxNativeZoom:18,maxZoom:20}).addTo(gmap);
+ gair=window.L.tileLayer(WMTS('ch.swisstopo.swissimage','jpeg'),{maxNativeZoom:20,maxZoom:20});
+ gcad=window.L.tileLayer(WMTS('ch.kantone.cadastralwebmap-farbe','png'),{minZoom:15,maxNativeZoom:20,maxZoom:20,opacity:.85}).addTo(gmap);
+ const box=$('#gm');
+ if(touch){box.addEventListener('touchstart',e=>{if(e.touches.length>1)gmap.dragging.enable()},{passive:true});box.addEventListener('touchend',e=>{if(e.touches.length===0)gmap.dragging.disable()},{passive:true})}
+ else{gmap.on('click focus',()=>gmap.scrollWheelZoom.enable());box.addEventListener('mouseleave',()=>gmap.scrollWheelZoom.disable())}
+ ghint(touch?'Adresse suchen oder mit zwei Fingern zoomen.':'Adresse suchen oder in die Karte klicken und zoomen.');
+ gmap.on('zoomend',()=>{if(gck.sel)return;ghint(gmap.getZoom()>=16?'Tippen Sie auf Ihr Grundstück.':(touch?'Adresse suchen oder mit zwei Fingern zoomen.':'Adresse suchen oder hineinzoomen, um Grundstücke zu sehen.'))});
+ gmap.on('click',e=>{if(gmap.getZoom()<15){gmap.setView(e.latlng,Math.min(gmap.getZoom()+3,16));return}pickParcel(e.latlng)});
+}
+async function pickParcel(ll){
+ const {lat,lng}=ll,ext=[lng-.002,lat-.002,lng+.002,lat+.002].join(',');
+ const q=l=>`${GEO}/all/MapServer/identify?geometry=${lng},${lat}&geometryType=esriGeometryPoint&layers=all:${l}&mapExtent=${ext}&imageDisplay=600,600,96&tolerance=0&sr=4326&lang=de`;
+ ghint('Grundstück wird geladen …');
+ try{
+  const [p,z,g]=await Promise.all([fetch(q('ch.swisstopo-vd.amtliche-vermessung')+'&returnGeometry=true&geometryFormat=geojson').then(r=>r.json()),fetch(q('ch.are.bauzonen')+'&returnGeometry=false').then(r=>r.json()).catch(()=>({results:[]})),fetch(q('ch.swisstopo.swissboundaries3d-gemeinde-flaeche.fill')+'&returnGeometry=false').then(r=>r.json()).catch(()=>({results:[]}))]);
+  const f=(p.results||[])[0];
+  if(!f){ghint('Hier wurde kein Grundstück gefunden. Bitte näher zoomen und erneut tippen.');return}
+  const a=f.properties||f.attributes||{},zr=(z.results||[])[0],gr=(g.results||[])[0];
+  const zone=(zr?(zr.attributes||zr.properties||{}).ch_bez_d||'':'').replace(/zonen$/,'zone');
+  const gem=gr?((gr.attributes||gr.properties||{}).gemname||(gr.attributes||gr.properties||{}).label||''):'';
+  const area=Math.round(polyArea(f.geometry)/5)*5;
+  gck.sel={nr:a.number||a.label||'',egrid:a.egris_egrid||'',kt:a.ak||'',gem,zone,area,lat,lng};
+  if(gpoly)gpoly.remove();
+  gpoly=window.L.geoJSON(f.geometry,{style:{color:'#C6A562',weight:3,fillColor:'#C6A562',fillOpacity:.28},interactive:false}).addTo(gmap);
+  $('#gseln').textContent=`Parzelle ${gck.sel.nr}${gem?' · '+gem:''}${gck.sel.kt?' ('+gck.sel.kt+')':''}`;
+  $('#gseld').textContent=[area?`ca. ${fmt(area)} m²`:'',zone].filter(Boolean).join(' · ');
+  $('#gsel').hidden=false;ghint('');
+ }catch(err){ghint('Die Karte ist gerade nicht erreichbar. Bitte senden Sie uns die Adresse über das Formular.')}
+}
+let gT=null,gCtl=null;
+$('#gq').addEventListener('input',e=>{const v=e.target.value.trim();clearTimeout(gT);if(v.length<3){$('#gres').innerHTML='';return}gT=setTimeout(()=>gSearch(v),250)});
+$('#gq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const f=$('#gres li');if(f)f.click();else{const v=e.target.value.trim();if(v.length>=2)gSearch(v,true)}}});
+async function gSearch(v,go){
+ if(gCtl)gCtl.abort();gCtl=new AbortController();
+ try{const j=await fetch(`${GEO}/api/SearchServer?searchText=${encodeURIComponent(v)}&type=locations&origins=address,zipcode,gg25,district,parcel&limit=6&sr=4326`,{signal:gCtl.signal}).then(r=>r.json());
+  const R=(j.results||[]).map(r=>r.attrs);
+  $('#gres').innerHTML=R.map((r,i)=>`<li role="option" data-i="${i}">${esc(strip(r.label))}</li>`).join('');
+  $$('#gres li').forEach(li=>li.onclick=()=>{const r=R[+li.dataset.i];$('#gq').value=strip(r.label);$('#gres').innerHTML='';gGo(r)});
+  if(go&&R[0]){$('#gres li').click()}
+ }catch(e){}
+}
+function gGo(r){const run=()=>{const z=r.origin==='address'||r.origin==='parcel'?19:r.origin==='zipcode'||r.origin==='gg25'?14:12;gmap.setView([r.lat,r.lon],z);if(r.origin==='address'||r.origin==='parcel')setTimeout(()=>pickParcel(window.L.latLng(r.lat,r.lon)),400)};gmap?run():startMap().then(()=>{if(gmap)run()})}
+document.addEventListener('click',e=>{if(!e.target.closest('.gsearch'))$('#gres').innerHTML=''});
+$('#glayer').onclick=()=>{if(!gmap)return;gAir=!gAir;if(gAir){gbase.remove();gair.addTo(gmap);gcad.bringToFront()}else{gair.remove();gbase.addTo(gmap);gcad.bringToFront()}$('#glayer').textContent=gAir?'Karte':'Luftbild'};
+$('#gtake').onclick=()=>{const s=gck.sel;if(!s)return;setTopic('Grundstück');if(s.gem)$('#fOrt').value=s.gem;
+ $('#fMsg').value=`Mein Grundstück: Parzelle ${s.nr}${s.gem?', '+s.gem:''}${s.kt?' ('+s.kt+')':''}${s.area?', ca. '+fmt(s.area)+' m²':''}${s.zone?', '+s.zone:''}.${s.egrid?' EGRID '+s.egrid+'.':''}\nKarte: https://map.geo.admin.ch/?lang=de&swisssearch=${s.egrid||(s.lat+','+s.lng)}\n\n`;
+ $('#kontakt').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#fMsg').focus({preventScroll:true}),700)};
+let gStarted=null;function startMap(){if(!gStarted)gStarted=loadLeaflet().then(initMap).catch(err=>{console.error('Karte',err);gStarted=null;ghint('Die Karte konnte nicht geladen werden. Bitte nutzen Sie das Formular unten.')});return gStarted}
+new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){startMap();o.disconnect()}},{rootMargin:'600px'}).observe($('#gm'));
 
 /* ---------- Switzerland map ---------- */
 const CH=[[7.59,47.59],[8.2,47.62],[8.6,47.80],[8.85,47.70],[9.2,47.66],[9.55,47.53],[9.62,47.30],[9.5,47.06],[9.62,47.05],[9.88,46.98],[10.12,46.85],[10.47,46.92],[10.49,46.62],[10.45,46.55],[10.15,46.40],[10.05,46.22],[9.75,46.30],[9.45,46.48],[9.28,46.30],[9.03,46.05],[9.03,45.83],[8.85,45.95],[8.72,46.10],[8.45,46.25],[8.08,46.27],[7.86,45.92],[7.55,45.98],[7.04,45.92],[6.79,46.12],[6.80,46.39],[6.23,46.31],[6.0,46.15],[5.96,46.13],[6.12,46.40],[6.12,46.58],[6.45,46.90],[6.70,47.04],[6.94,47.08],[7.00,47.32],[6.88,47.36],[7.00,47.45],[7.20,47.49],[7.45,47.43]];
@@ -656,28 +725,19 @@ addEventListener('keydown',e=>{if(e.key==='Escape')$$('.modal').forEach(m=>m.cla
 /* ---------- Projects + 3D ---------- */
 let viewer=null;
 const projInfo=[
- {reg:'Kanton Aargau',t:'Stadthaus am Bahnhof',kv:[['Wohnungen','5 (2 × 2.5, 3 × 3.5 Zi.)'],['Geschosse','2 Vollgeschosse + Attika'],['Parkierung','autoarm'],['Status','Volumenstudie, Vorabklärung Stadt']],d:'Kompakter Baukörper an der Strasse, grosser Garten nach Süden und Westen. Die Attika springt zurück und erhält eine Dachterrasse.'},
- {reg:'Kanton Aargau',t:'Terrassenwohnungen am Hang',kv:[['Wohnungen','6–7'],['Typ','Terrassenhaus'],['Status','Voranfrage bei der Stadt beantwortet']],d:'Versetzte Wohnungen folgen dem Hang. Jede Wohnung erhält eine grosse, begrünte Terrasse mit Aussicht.'},
- {reg:'Oberwallis',t:'Wohnareal im Tal',kv:[['Fläche','ca. 5\'500 m²'],['Region','Wachstumsregion Oberwallis'],['Status','Machbarkeit in Abklärung']],d:'Mehrere Wohnhäuser mit grünen Höfen, gut erschlossen und nah an Schulen und Einkauf.'}];
-$$('.proj').forEach(b=>b.onclick=()=>{const i=+b.dataset.p,p=projInfo[i];const side=`<div class="mside"><div class="reg">${p.reg}</div><h3>${p.t}</h3><p style="font-size:15px">${p.d}</p><dl>${p.kv.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl><div class="unitcard" id="unitCard"></div><p style="font-size:12px;color:#999;margin-top:18px">Visualisierung, Konzept. Ohne Adresse und Umgebung aus Rücksicht auf Eigentümer und Behörden.</p></div>`;
+ {reg:'Kanton Aargau',t:'Stadthaus am Bahnhof',kv:[['Wohnungen','4 (3 × 3.5 Zi., 1 × 2.5 Zi. Attika)'],['Wohnfläche','ca. 285 m²'],['Geschosse','3 Vollgeschosse + Attika'],['Parkierung','autoarm, Veloraum'],['Status','Volumenstudie, Abklärung mit Stadt und Architekt']],d:'Schlanker Baukörper mit der schmalen Seite zur Strasse, der sich in die Tiefe des Grundstücks zieht. Jede Etage hat eine 3.5-Zimmer-Wohnung mit Wohnen und Balkon zum Garten. Die Attika springt zurück und erhält eine umlaufende Terrasse.'}];
+$$('.proj').forEach(b=>b.onclick=()=>{const i=+b.dataset.p,p=projInfo[i];const side=`<div class="mside"><div class="reg">${p.reg}</div><h3>${p.t}</h3><p style="font-size:15px">${p.d}</p><dl>${p.kv.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl><div class="unitcard" id="unitCard"></div><p style="font-size:12px;color:#999;margin-top:18px">Visualisierung, Konzeptstand. Änderungen vorbehalten.</p></div>`;
  $('#pContent').innerHTML=`<div class="m3d"><div class="viewer" id="viewer"><div class="vctrl" id="vctrl"></div><canvas id="cv"></canvas></div>${side}</div>`;
  $('#pModal').classList.add('open');viewer&&viewer.stop();viewer=make3D(i)});
 
 const M3D={
- 0:{title:'Stadthaus',levels:['EG','1. OG','Attika'],center:[8.55,3,4.5],dist:42,ground:[[-12,-10],[29,19]],trees:[[-6,-4],[22,-3],[-5,13],[21,12],[3,-7],[14,15]],
+ 0:{title:'Stadthaus',levels:['EG','1. OG','2. OG','Attika'],center:[5.7,5,4.5],dist:64,street:[[14.5,-12],[20.5,21]],ground:[[-14,-12],[14.5,21]],trees:[[-9,14],[-11,-6],[-6,18],[4,16],[9,-7],[-3,-9],[-12,6]],
   blocks:[
-   {id:'W1',lv:0,x0:0,x1:6.3,y0:0,z0:0,z1:9,h:3,t:'2.5-Zimmer-Wohnung',d:[['Wohnfläche','ca. 50 m²'],['Aussenraum','Gartensitzplatz']]},{lv:0,x0:6.3,x1:8.6,y0:0,z0:0,z1:9,h:3,core:1},{id:'W2',lv:0,x0:8.6,x1:17.1,y0:0,z0:0,z1:9,h:3,t:'3.5-Zimmer-Wohnung',d:[['Wohnfläche','ca. 65 m²'],['Aussenraum','Gartensitzplatz']]},
-   {id:'W3',lv:1,x0:0,x1:6.3,y0:3,z0:0,z1:9,h:3,t:'2.5-Zimmer-Wohnung',d:[['Wohnfläche','ca. 50 m²'],['Aussenraum','Balkon']]},{lv:1,x0:6.3,x1:8.6,y0:3,z0:0,z1:9,h:3,core:1},{id:'W4',lv:1,x0:8.6,x1:17.1,y0:3,z0:0,z1:9,h:3,t:'3.5-Zimmer-Wohnung',d:[['Wohnfläche','ca. 65 m²'],['Aussenraum','Balkon']]},
-   {id:'W5',lv:2,x0:2,x1:17.1,y0:6,z0:3,z1:9,h:3,t:'3.5-Zimmer-Attikawohnung',d:[['Wohnfläche','ca. 68 m²'],['Aussenraum','Dachterrasse ca. 63 m²']]}],
-  decks:[{lv:2,u:'W5',x0:2,x1:17.1,z0:0.2,z1:3,y:6}]},
- 1:{title:'Terrassenwohnungen',levels:['Ebene 1','Ebene 2','Ebene 3','Ebene 4'],center:[12,5,14],dist:62,slope:0.4,ground:[[-10,-10],[34,38]],trees:[[-6,30],[30,32],[-4,36],[28,-4],[34,20],[-8,8]],
-  blocks:[],decks:[]},
- 2:{title:'Wohnareal',levels:['Haus A','Haus B','Haus C','Haus D','Haus E'],center:[35,4,32],dist:120,ground:[[-10,-10],[80,74]],trees:[[35,32],[28,26],[42,38],[30,40],[40,24],[-6,-6],[76,-6],[76,70],[-6,70]],noExplode:1,
-  blocks:[],decks:[]}};
-// Terrassen: 4 Ebenen am Hang, je 2 Wohnungen, oberste 1
-(function(){const m=M3D[1];let n=1;for(let i=0;i<4;i++){const y=i*2.8,z0=i*7;const parts=i<3?[[0,12],[12,24]]:[[5,19]];parts.forEach(([a,b])=>{const id='T'+n++;m.blocks.push({id,lv:i,x0:a,x1:b,y0:y,z0:z0+2,z1:z0+10,h:3,t:'Terrassenwohnung',d:[['Ebene',String(i+1)],['Aussenraum','grosse Terrasse mit Pflanzbeeten'],['Fläche','in Planung']]});m.decks.push({lv:i,u:id,x0:a+0.3,x1:b-0.3,z0:z0+0.3,z1:z0+2,y:y+0.6,green:1})})}})();
-// Wohnareal: 5 Häuser um einen Hof
-(function(){const m=M3D[2];[[0,0,22,14,4,'A'],[30,0,22,14,4,'B'],[56,10,14,24,3,'C'],[0,26,14,24,3,'D'],[30,48,26,14,4,'E']].forEach(([x,z,w,d,f,k],i)=>{m.blocks.push({id:'H'+k,lv:i,x0:x,x1:x+w,y0:0,z0:z,z1:z+d,h:f*3,t:'Haus '+k,d:[['Geschosse',String(f)],['Wohnungen','ca. '+(f*2)],['Hof','gemeinsamer grüner Innenhof']]})})})();
+   {lv:0,x0:8.8,x1:11.4,y0:0,z0:0,z1:9,h:3,core:1},{id:'W1',lv:0,x0:0,x1:8.8,y0:0,z0:0,z1:9,h:3,t:'3.5-Zimmer-Wohnung',d:[['Wohnfläche','ca. 81 m²'],['Ausrichtung','Wohnen und Balkon zum Garten'],['Aussenraum','Gartensitzplatz']]},
+   {lv:1,x0:8.8,x1:11.4,y0:3,z0:0,z1:9,h:3,core:1},{id:'W2',lv:1,x0:0,x1:8.8,y0:3,z0:0,z1:9,h:3,t:'3.5-Zimmer-Wohnung',d:[['Wohnfläche','ca. 81 m²'],['Ausrichtung','Wohnen und Balkon zum Garten'],['Aussenraum','Balkon ca. 13 m²']]},
+   {lv:2,x0:8.8,x1:11.4,y0:6,z0:0,z1:9,h:3,core:1},{id:'W3',lv:2,x0:0,x1:8.8,y0:6,z0:0,z1:9,h:3,t:'3.5-Zimmer-Wohnung',d:[['Wohnfläche','ca. 81 m²'],['Ausrichtung','Wohnen und Balkon zum Garten'],['Aussenraum','Balkon ca. 13 m²']]},
+   {id:'W4',lv:3,x0:2,x1:10.4,y0:9,z0:1,z1:8,h:3,t:'2.5-Zimmer-Attikawohnung',d:[['Wohnfläche','ca. 45 m²'],['Aussenraum','umlaufende Terrasse']]}],
+  decks:[{lv:0,u:'W1',x0:-3,x1:0,z0:0.8,z1:8.2,y:0},{lv:1,u:'W2',x0:-2.2,x1:0,z0:1.2,z1:7.8,y:3,rail:2},{lv:2,u:'W3',x0:-2.2,x1:0,z0:1.2,z1:7.8,y:6,rail:2},{lv:3,u:'W4',x0:0,x1:2,z0:0,z1:9,y:9},{lv:3,u:'W4',x0:10.4,x1:11.4,z0:0,z1:9,y:9},{lv:3,u:'W4',x0:2,x1:10.4,z0:0,z1:1,y:9},{lv:3,u:'W4',x0:2,x1:10.4,z0:8,z1:9,y:9}]}};
 
 function make3D(i){
  const M=M3D[i];const cv=$('#cv'),ctx=cv.getContext('2d');let W,H,dpr=Math.min(2,devicePixelRatio||1);
@@ -694,13 +754,21 @@ function make3D(i){
  function draw(){explT+=(expl-explT)*0.12;ctx.clearRect(0,0,W,H);const faces=[];
   const [[gx0,gz0],[gx1,gz1]]=M.ground;
   if(M.slope){for(let z=gz0;z<gz1;z+=4){const q=[[gx0,gy(z),z],[gx1,gy(z),z],[gx1,gy(z+4),z+4],[gx0,gy(z+4),z+4]];faces.push({pts:q,col:z%8?'#CBD5C0':'#C6D0BA',ground:1})}}
-  else{poly([[gx0,0,gz0],[gx1,0,gz0],[gx1,0,gz1],[gx0,0,gz1]].map(proj),'#CFD8C4')}
+  else{poly([[gx0,0,gz0],[gx1,0,gz0],[gx1,0,gz1],[gx0,0,gz1]].map(proj),'#CFD8C4');if(M.street){const [[a,b],[c,d]]=M.street;poly([[a,0,b],[c,0,b],[c,0,d],[a,0,d]].map(proj),'#B9B9B4')}}
   M.blocks.forEach(b=>{if(!visLv(b.lv))return;const off=M.noExplode?0:b.lv*explT*2.2;const y0=b.y0+off,y1=y0+b.h;
    const base=b.core?[150,150,146]:(sel===b.id?[198,165,98]:(hover===b.id?[226,214,188]:[236,233,226]));
    box(b.x0,y0,b.z0,b.x1,y1-0.12,b.z1).forEach(f=>faces.push({...f,col:shade(base,f.n),u:b.core?null:b.id,line:'rgba(60,60,60,.3)'}));
    box(b.x0,y1-0.12,b.z0,b.x1,y1,b.z1).forEach(f=>faces.push({...f,col:shade([42,42,40],f.n),u:null}));
-   if(!b.core){const fl=Math.round(b.h/3);for(let r=0;r<fl;r++)for(let k=0;k<Math.floor((b.x1-b.x0)/2.4);k++){const wx=b.x0+0.8+k*2.4,wy=y0+r*3+0.6;faces.push({pts:[[wx,wy,b.z0-0.03],[wx+1.4,wy,b.z0-0.03],[wx+1.4,wy+1.9,b.z0-0.03],[wx,wy+1.9,b.z0-0.03]],n:[0,0,-1],col:'#C9A866',u:b.id})}}});
-  (M.decks||[]).forEach(dk=>{if(!visLv(dk.lv))return;const y=dk.y+(M.noExplode?0:dk.lv*explT*2.2)+(dk.green?2.45:0.02);faces.push({pts:[[dk.x0,y,dk.z0],[dk.x1,y,dk.z0],[dk.x1,y,dk.z1],[dk.x0,y,dk.z1]],n:[0,1,0],col:dk.green?(sel===dk.u?'#C6A562':'#7F9467'):'#B89C74',u:dk.u})});
+   if(!b.core){const fl=Math.round(b.h/3),e=0.03,wc='#8E9AA0';for(let r=0;r<fl;r++){const wy=y0+r*3+0.5,wh=2.1;
+     const nx=Math.floor((b.x1-b.x0)/2.4);for(let k=0;k<nx;k++){const wx=b.x0+(b.x1-b.x0-nx*2.4)/2+0.5+k*2.4;
+      faces.push({pts:[[wx,wy,b.z0-e],[wx+1.4,wy,b.z0-e],[wx+1.4,wy+wh,b.z0-e],[wx,wy+wh,b.z0-e]],n:[0,0,-1],col:wc,u:b.id});
+      faces.push({pts:[[wx,wy,b.z1+e],[wx+1.4,wy,b.z1+e],[wx+1.4,wy+wh,b.z1+e],[wx,wy+wh,b.z1+e]],n:[0,0,1],col:wc,u:b.id})}
+     const nz=Math.floor((b.z1-b.z0)/3);for(let k=0;k<nz;k++){const wz=b.z0+(b.z1-b.z0-nz*3)/2+0.8+k*3;
+      faces.push({pts:[[b.x1+e,wy,wz],[b.x1+e,wy,wz+1.4],[b.x1+e,wy+wh,wz+1.4],[b.x1+e,wy+wh,wz]],n:[1,0,0],col:wc,u:b.id});
+      faces.push({pts:[[b.x0-e,wy,wz],[b.x0-e,wy,wz+1.4],[b.x0-e,wy+wh,wz+1.4],[b.x0-e,wy+wh,wz]],n:[-1,0,0],col:wc,u:b.id})}}}});
+  (M.decks||[]).forEach(dk=>{if(!visLv(dk.lv))return;const y=dk.y+(M.noExplode?0:dk.lv*explT*2.2)+(dk.green?2.45:0.02);faces.push({pts:[[dk.x0,y,dk.z0],[dk.x1,y,dk.z0],[dk.x1,y,dk.z1],[dk.x0,y,dk.z1]],n:[0,1,0],col:dk.green?(sel===dk.u?'#C6A562':'#7F9467'):(sel===dk.u?'#C6A562':'#B89C74'),u:dk.u});
+   if(dk.rail===2){const r=y+1.0,c='rgba(70,70,68,.85)';faces.push({pts:[[dk.x0,y,dk.z0],[dk.x0,y,dk.z1],[dk.x0,r,dk.z1],[dk.x0,r,dk.z0]],n:[-1,0,0],col:c,u:dk.u});faces.push({pts:[[dk.x0,y,dk.z0],[dk.x1,y,dk.z0],[dk.x1,r,dk.z0],[dk.x0,r,dk.z0]],n:[0,0,-1],col:c,u:dk.u});faces.push({pts:[[dk.x0,y,dk.z1],[dk.x1,y,dk.z1],[dk.x1,r,dk.z1],[dk.x0,r,dk.z1]],n:[0,0,1],col:c,u:dk.u});const b=y-0.25;faces.push({pts:[[dk.x0,b,dk.z0],[dk.x1,b,dk.z0],[dk.x1,b,dk.z1],[dk.x0,b,dk.z1]],n:[0,1,0],col:'#9A9A94',u:dk.u})}
+   else if(dk.rail){const r=y+1.0;faces.push({pts:[[dk.x0,y,dk.z1],[dk.x1,y,dk.z1],[dk.x1,r,dk.z1],[dk.x0,r,dk.z1]],n:[0,0,1],col:'rgba(70,70,68,.85)',u:dk.u});faces.push({pts:[[dk.x1,y,dk.z0],[dk.x1,y,dk.z1],[dk.x1,r,dk.z1],[dk.x1,r,dk.z0]],n:[1,0,0],col:'rgba(70,70,68,.85)',u:dk.u});faces.push({pts:[[dk.x0,y,dk.z0],[dk.x0,y,dk.z1],[dk.x0,r,dk.z1],[dk.x0,r,dk.z0]],n:[-1,0,0],col:'rgba(70,70,68,.85)',u:dk.u})}});
   faces.forEach(f=>{f.pp=f.pts.map(proj);f.z=f.pp.reduce((a,p)=>a+p[2],0)/4+(f.ground?1000:0)});
   const tr=M.trees.map(([x,z])=>{const g=gy(z),b=proj([x,g,z]),t=proj([x,g+7,z]);return {tree:1,b,t,z:b[2]}});
   faces.concat(tr).sort((a,b)=>b.z-a.z).forEach(f=>{if(f.tree){const r=Math.abs(f.t[1]-f.b[1])*0.28;ctx.fillStyle='#5D6B4C';ctx.fillRect(f.b[0]-1.5,f.b[1]-r,3,r);ctx.fillStyle='#4C5E44';ctx.beginPath();ctx.moveTo(f.b[0]-r,f.b[1]-r*0.8);ctx.lineTo(f.t[0],f.t[1]);ctx.lineTo(f.b[0]+r,f.b[1]-r*0.8);ctx.closePath();ctx.fill();return}poly(f.pp,f.col,f.line)});
