@@ -164,7 +164,7 @@ header.solid .burger span{background:var(--b)}
 .gtabs span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:6px 11px;background:rgba(11,11,11,.55);color:#ddd;border:1px solid rgba(255,255,255,.18);border-radius:var(--r);backdrop-filter:blur(4px);cursor:pointer;transition:background .3s,color .3s}
 .gtabs span.on{background:var(--g);color:#0B0B0B;border-color:var(--g)}
 .proj .pdesc{font-size:15px;color:#bbb;line-height:1.6;margin:18px 0 0;max-width:460px}
-.projs.one{grid-template-columns:1fr}
+.projs.one{grid-template-columns:1fr} .projs.two{grid-template-columns:repeat(2,1fr)}
 .projs.one .proj{display:grid;grid-template-columns:1.35fr 1fr}
 .projs.one .pic{height:auto;min-height:400px}
 .projs.one .body{padding:44px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
@@ -320,7 +320,7 @@ footer a:hover{color:var(--g)}
 }
 @media (max-width:640px){
  .wrap{padding:0 20px}
- .ways,.projs{grid-template-columns:1fr}
+ .ways,.projs,.projs.two{grid-template-columns:1fr}
  .projs.one .proj{display:block}.projs.one .pic{min-height:0;height:250px}.projs.one .body{padding:24px}
  .trust{display:none}
  .duo{height:auto!important;display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:12px 10px 44px}
@@ -432,11 +432,12 @@ html,body{max-width:100%;overflow-x:hidden}@supports(overflow:clip){html,body{ov
 
 <section id="projekte">
  <div class="wrap">
-  <div class="reveal"><div class="eyebrow">Projekte</div><h2>Woran wir arbeiten</h2><p class="lead">Unsere ersten Projekte befinden sich in der Prüfung.</p></div>
-  <div class="projs one">
-   <button class="proj reveal" data-p="0"><div class="pic gal" id="gal0"><img class="on" src="img/stadthaus-strasse-v2.jpg" alt="Visualisierung Stadthaus, drei Geschosse und Attika, Ansicht von der Strasse" loading="lazy"><img src="img/stadthaus-garten-v2.jpg" alt="Visualisierung Stadthaus, Gartenseite mit Terrasse und Balkonen" loading="lazy"><div class="gtabs"><span class="on" data-g="0">Strassenseite</span><span data-g="1">Gartenseite</span></div></div><div class="body"><div class="reg">Kanton Aargau</div><h3>Stadthaus am Bahnhof</h3><div class="kpi"><span>4 Wohnungen</span><span>3 Geschosse + Attika</span><span>ca. 285 m² Wohnfläche</span><span>autoarm</span></div><p class="pdesc">Schlanker Baukörper mit der schmalen Seite zur Strasse, die Wohnseite liegt ruhig zum Garten. Grosszügige Balkone, darüber eine Attika mit umlaufender Terrasse.</p><span class="status">Volumenstudie · Abklärung mit Stadt und Architekt</span><span class="open3d">3D-Modell ansehen →</span></div></button>
+  <div class="reveal"><div class="eyebrow">Projekte</div><h2>Woran wir arbeiten</h2><p class="lead">Wir arbeiten an mehreren Wohnprojekten im Aargau und im Oberwallis und stehen dazu in Gesprächen mit Eigentümern und Partnern. Sobald ein Projekt gesichert ist, stellen wir es hier vor.</p></div>
+  <div class="projs two">
+   <div class="proj reveal" style="cursor:default"><div class="pic"><img src="img/projekt-terrassen.jpg" alt="Symbolbild: Terrassenwohnungen am Hang" loading="lazy"></div><div class="body"><div class="reg">Oberwallis</div><h3>Wohnen am Hang</h3><div class="kpi"><span>5–10 Wohnungen</span><span>Terrassen mit Aussicht</span></div><p class="pdesc">Kleinere Mehrfamilienhäuser an Südhängen: jede Wohnung mit eigener Terrasse und Blick ins Tal, Tiefgarage im Hang.</p><span class="status">Projektidee · Symbolbild</span></div></div>
+   <div class="proj reveal" style="cursor:default"><div class="pic"><img src="img/projekt-wohnareal.jpg" alt="Symbolbild: Wohnareal mit mehreren Häusern" loading="lazy"></div><div class="body"><div class="reg">Aargau und Oberwallis</div><h3>Wohnen im Quartier</h3><div class="kpi"><span>10–20 Wohnungen</span><span>in Etappen</span></div><p class="pdesc">Mehrere Häuser auf einem grösseren Areal, mit Grünraum, kurzen Wegen und Wohnungen für Familien, Paare und Senioren.</p><span class="status">Projektidee · Symbolbild</span></div></div>
   </div>
-  <p class="note-small reveal">Abgeschlossene Referenzen erscheinen hier, sobald sie belegbar sind.</p>
+  <p class="note-small reveal">Bilder sind Symbolbilder. Abgeschlossene Referenzen erscheinen hier, sobald sie belegbar sind.</p>
  </div>
 </section>
 
@@ -724,20 +725,12 @@ addEventListener('keydown',e=>{if(e.key==='Escape')$$('.modal').forEach(m=>m.cla
 
 /* ---------- Projects + 3D ---------- */
 let viewer=null;
-const projInfo=[
- {reg:'Kanton Aargau',t:'Stadthaus am Bahnhof',kv:[['Wohnungen','4 (3 × 3.5 Zi., 1 × 2.5 Zi. Attika)'],['Wohnfläche','ca. 285 m²'],['Geschosse','3 Vollgeschosse + Attika'],['Parkierung','autoarm, Veloraum'],['Status','Volumenstudie, Abklärung mit Stadt und Architekt']],d:'Schlanker Baukörper mit der schmalen Seite zur Strasse, der sich in die Tiefe des Grundstücks zieht. Jede Etage hat eine 3.5-Zimmer-Wohnung mit Wohnen und Balkon zum Garten. Die Attika springt zurück und erhält eine umlaufende Terrasse.'}];
+const projInfo=[];
 $$('.proj').forEach(b=>b.onclick=()=>{const i=+b.dataset.p,p=projInfo[i];const side=`<div class="mside"><div class="reg">${p.reg}</div><h3>${p.t}</h3><p style="font-size:15px">${p.d}</p><dl>${p.kv.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl><div class="unitcard" id="unitCard"></div><p style="font-size:12px;color:#999;margin-top:18px">Visualisierung, Konzeptstand. Änderungen vorbehalten.</p></div>`;
  $('#pContent').innerHTML=`<div class="m3d"><div class="viewer" id="viewer"><div class="vctrl" id="vctrl"></div><canvas id="cv"></canvas></div>${side}</div>`;
  $('#pModal').classList.add('open');viewer&&viewer.stop();viewer=make3D(i)});
 
-const M3D={
- 0:{title:'Stadthaus',levels:['EG','1. OG','2. OG','Attika'],center:[5.7,5,4.5],dist:64,street:[[14.5,-12],[20.5,21]],ground:[[-14,-12],[14.5,21]],trees:[[-9,14],[-11,-6],[-6,18],[4,16],[9,-7],[-3,-9],[-12,6]],
-  blocks:[
-   {lv:0,x0:8.8,x1:11.4,y0:0,z0:0,z1:9,h:3,core:1},{id:'W1',lv:0,x0:0,x1:8.8,y0:0,z0:0,z1:9,h:3,t:'3.5-Zimmer-Wohnung',d:[['Wohnfläche','ca. 81 m²'],['Ausrichtung','Wohnen und Balkon zum Garten'],['Aussenraum','Gartensitzplatz']]},
-   {lv:1,x0:8.8,x1:11.4,y0:3,z0:0,z1:9,h:3,core:1},{id:'W2',lv:1,x0:0,x1:8.8,y0:3,z0:0,z1:9,h:3,t:'3.5-Zimmer-Wohnung',d:[['Wohnfläche','ca. 81 m²'],['Ausrichtung','Wohnen und Balkon zum Garten'],['Aussenraum','Balkon ca. 13 m²']]},
-   {lv:2,x0:8.8,x1:11.4,y0:6,z0:0,z1:9,h:3,core:1},{id:'W3',lv:2,x0:0,x1:8.8,y0:6,z0:0,z1:9,h:3,t:'3.5-Zimmer-Wohnung',d:[['Wohnfläche','ca. 81 m²'],['Ausrichtung','Wohnen und Balkon zum Garten'],['Aussenraum','Balkon ca. 13 m²']]},
-   {id:'W4',lv:3,x0:2,x1:10.4,y0:9,z0:1,z1:8,h:3,t:'2.5-Zimmer-Attikawohnung',d:[['Wohnfläche','ca. 45 m²'],['Aussenraum','umlaufende Terrasse']]}],
-  decks:[{lv:0,u:'W1',x0:-3,x1:0,z0:0.8,z1:8.2,y:0},{lv:1,u:'W2',x0:-2.2,x1:0,z0:1.2,z1:7.8,y:3,rail:2},{lv:2,u:'W3',x0:-2.2,x1:0,z0:1.2,z1:7.8,y:6,rail:2},{lv:3,u:'W4',x0:0,x1:2,z0:0,z1:9,y:9},{lv:3,u:'W4',x0:10.4,x1:11.4,z0:0,z1:9,y:9},{lv:3,u:'W4',x0:2,x1:10.4,z0:0,z1:1,y:9},{lv:3,u:'W4',x0:2,x1:10.4,z0:8,z1:9,y:9}]}};
+const M3D={};
 
 function make3D(i){
  const M=M3D[i];const cv=$('#cv'),ctx=cv.getContext('2d');let W,H,dpr=Math.min(2,devicePixelRatio||1);
